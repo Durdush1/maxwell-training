@@ -3275,7 +3275,7 @@ var QUIZ = [
    if(!w||w<50||w>500){ err('q-wt'); return 'Enter a valid weight'; }
  }},
  {key:'styles', title:'How do you like to train?', sub:'Select all that apply.', type:'multi',
-  opts:[['🏋️','Strength','Heavy. Low reps.'],['💪','Hypertrophy','Build muscle.'],['⚡','Athletic / Power','Explosive.'],['🏃','Endurance','Circuits.'],['🤸','Calisthenics','Bodyweight skills.'],['🔁','Hybrid','Strength + size.'],['🥋','Old-School Soviet','High-volume, kettlebells, grit.'],['🐊','GOATA Training','Crawling, mobility, movement-first.'],['🔒','Prison Style','Bodyweight only, brutal volume.']],
+  opts:[['🏋️','Strength','Heavy. Low reps.'],['💪','Hypertrophy','Build muscle.'],['⚡','Athletic / Power','Explosive.'],['🏃','Endurance','Circuits.'],['🦘','Plyometrics','Jumps, bounds, explosiveness.'],['⏱️','Running / Conditioning','Sprints, intervals, engine.'],['🤸','Calisthenics','Bodyweight skills.'],['🔁','Hybrid','Strength + size.'],['🥋','Old-School Soviet','High-volume, kettlebells, grit.'],['🐊','GOATA Training','Crawling, mobility, movement-first.'],['🔒','Prison Style','Bodyweight only, brutal volume.']],
   req:'Select at least one style', after:function(){A.style=A.styles.join(' + ');}},
  {title:'Do you play a sport?', type:'custom', render:function(){
    return '<div class="opt-grid" id="g-sport"></div>'+

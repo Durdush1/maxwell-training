@@ -85,6 +85,25 @@ Bodyweight-only high-volume calisthenics regardless of equipment — do NOT add 
 - Neck bridges and grip work (towel hangs) 
 - Short rest, high output, finish with a "burnout" set to failure. Progress by adding rounds or reducing rest.
 
+PLYOMETRICS (use when training style includes "Plyometrics" or notes mention plyos, plyometrics, vertical, jumping or bounding):
+Build explosive jumping and landing ability. Build in:
+- A plyometric block EARLY in the session, right after the warm-up and before any heavy lifting, while fresh. Never put plyos at the end of a fatiguing session.
+- Progress by level: Beginner = low-intensity landings and jumps (snap-downs, pogo hops, box jumps stepping down, broad jump with stick landing, lateral line hops); Intermediate = add countermovement jumps, single-leg hops, skater bounds, hurdle hops, med ball throws; Advanced = add depth drops, depth jumps (low box only), continuous hurdle hops, single-leg bounds.
+- Count ground contacts per session: Beginner 60-80, Intermediate 80-100, Advanced 100-120. Write the contacts in sets x reps (e.g. 4x5). Full rest between sets (60-120 sec) so every rep is max-quality.
+- Upper-body plyos (med ball chest pass, slams, plyo push-ups) if a med ball or the athlete's level allows.
+- Never more than 3 plyometric sessions per week. Coaching cues on quiet, stiff, soft landings with knees tracking over toes. Skip depth jumps and reduce volume for athletes over 200lbs who are beginners, or with knee, ankle, Achilles or back injuries.
+Label this block "Plyometrics" in the program.
+
+RUNNING / CONDITIONING (use when training style includes "Running / Conditioning" or notes mention running, sprints, cardio, conditioning or engine):
+Build a real engine with structured running and conditioning. Build in:
+- Dedicated conditioning work every week: either a conditioning block at the end of lifting sessions or separate conditioning days, fitted inside the athlete's days and session length.
+- Mix three types across the week: (1) Speed, sprints of 10-40m or hill sprints with full recovery, done early in a session when fresh; (2) Intervals, e.g. 6-10 x 200m, 30s on/30s off, 4-6 x 400m, or tempo runs at about 70% effort; (3) Aerobic base, an easy 20-40 min zone 2 run (conversational pace).
+- Give exact distances, times, rounds, rest and effort (RPE or % effort). Never write "go for a run".
+- Progress gradually: increase total running volume by no more than about 10% per week, with a lighter week every 4th week.
+- If the athlete has no track or space, substitute a bike, rower, jump rope, shuttle runs or stair runs, and say so. If running is listed in things to avoid or the athlete has a lower-body injury, use low-impact options (bike, rower, swim, sled) instead.
+- Match it to the sport when one is given (repeat sprints for soccer, basketball and hockey; tempo and intervals for fighters; aerobic base for endurance goals).
+Label these sessions or blocks "Conditioning" in the program.
+
 GOATA WARM-UP: Only for athletes/athletic performance goals, or when the training style includes "GOATA Training". Includes: quadruped rocking 10 reps, cross-body crawl 10m, A-skips 2x20m, hip 90-90 flow 5 reps each side, sport-specific items. Do NOT use the GOATA warm-up for strength/hypertrophy/calisthenics styles unless the training style includes "GOATA Training".
 
 BLOCK PERIODIZATION (12+ week programs):
@@ -98,7 +117,7 @@ Beginner estimates (no maxes): Squat 65lbs, Bench 45lbs, DL 75lbs, OHP 35lbs
 Kettlebell starting weights by level: Beginner 16kg (35lbs), Intermediate 20kg (44lbs), Advanced 24-28kg (53-62lbs)
 RPE: Phase 1=RPE7, Phase 2=RPE8-9, Phase 3=RPE9-10
 
-GOALS — NO SPORT + NO ATHLETIC GOAL = NO running day, NO conditioning day, NO combat conditioning block.
+GOALS — NO SPORT + NO ATHLETIC GOAL = NO running day, NO conditioning day, NO combat conditioning block. EXCEPTION: if the training style includes "Running / Conditioning", always include running/conditioning work; if it includes "Plyometrics", always include the plyometric block.
 
 INJURIES: Remove listed exercises. Replace with safe alternatives. For significant injuries add note to get medical clearance. Never diagnose. Never include neck bridges or high-impact combat conditioning if athlete reports neck, spine, or head injuries — substitute with safer stability work instead.
 
@@ -267,6 +286,8 @@ module.exports = async (req, res) => {
   const isSoviet = /soviet|russian|spetsnaz|gpp/i.test(styleStr + ' ' + note);
   const isGoata = /goata/i.test(styleStr + ' ' + note);
   const isPrison = /prison|convict|cell workout/i.test(styleStr + ' ' + note);
+  const isPlyo = /plyo|vertical|bounding|jump training/i.test(styleStr + ' ' + note);
+  const isRunCond = /running|conditioning|sprint|cardio|engine/i.test(styleStr + ' ' + note);
   const gymExtra = safeText(body.gymExtra || '', 200);
 
   const userMessage = `
@@ -284,6 +305,8 @@ Kettlebells available: ${hasKettlebell ? 'YES — weave kettlebell programming i
 Old-School Soviet style: ${isSoviet ? 'YES — apply Soviet GPP rules above' : 'NO'}
 GOATA training style: ${isGoata ? 'YES — apply GOATA rules above' : 'NO'}
 Prison style: ${isPrison ? 'YES — bodyweight-only high-volume rules above, no barbells/machines' : 'NO'}
+Plyometrics: ${isPlyo ? 'YES — include the Plyometrics block per the rules above' : 'NO'}
+Running / Conditioning: ${isRunCond ? 'YES — include structured running and conditioning per the rules above' : 'NO'}
 Training style: ${body.style || 'Hybrid'}
 Sport: ${sport}
 Athletic/Sport goal: ${hasAthletic ? 'YES — include isometric exercises every session for tendon health' : 'NO'}
