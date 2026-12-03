@@ -26,7 +26,9 @@
   <!-- Fonts -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&family=Inter:wght@400;500;600;700;800&display=swap">
+  <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" media="print" onload="this.media='all'">
+  <noscript><link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet"></noscript>
 
   <!-- Styles -->
   <style>
@@ -1262,6 +1264,51 @@ footer{border-top:1px solid rgba(255,255,255,.06)}
 @media(max-width:768px){nav{height:66px;padding:0 20px}.nav-logo{font-size:.84rem}.nav-logo::before{width:18px;height:18px}.nav-link{display:none}.nav-btn{padding:11px 14px;font-size:.68rem}.hero{display:flex;flex-direction:column;min-height:0;height:auto;padding:0}.hero-text-col{padding:44px 24px 34px;order:0}.hero h1{font-size:clamp(2.5rem,8.9vw,3.7rem);line-height:1.08}.hero-tag{font-size:.55rem;margin-bottom:24px}.hero-p{font-size:.9rem;max-width:430px;line-height:1.75}.hero-btn{padding:15px 22px;font-size:.82rem}.hero-note{font-size:.6rem}.hero-photo-col{order:1;height:370px!important;min-height:0;max-height:420px!important;aspect-ratio:auto;display:block}.hero-photo-col img{object-position:center 28%!important}.hero-photo-overlay{padding:50px 24px 24px}.hero-photo-quote{font-size:1.15rem}.hero-photo-col::after{top:22px;left:24px}.trust-badges{display:flex;gap:13px}.badge{font-size:.61rem}.preview-link{margin-bottom:24px}.three{grid-template-columns:1fr;gap:0;padding:10px 24px}.three-item{padding:23px 0;border-bottom:1px solid #ffffff1f;grid-template-columns:25px 1fr}.three-item:last-child{border:0}.three-label{font-size:.85rem}.three-desc{font-size:.78rem;max-width:420px}.sample-section{grid-template-columns:1fr;gap:30px;padding:60px 24px}.sample-intro>p:not(.eyebrow){max-width:100%}.preview-tabs{margin:24px 0}.program-sheet{transform:none;min-height:470px;padding:26px;max-width:500px;width:100%;margin:auto}.sample-section h2,h2{font-size:2.1rem}.about{margin:64px 24px;grid-template-columns:1fr;gap:32px}.about-img{aspect-ratio:4/3;max-height:400px}.about-text{padding:0}.about-creds{grid-template-columns:1fr}.get,.pricing,.transformation,.faq-section{padding:64px 24px}.get-grid{grid-template-columns:1fr 1fr;gap:14px}.get-item{padding:22px 0}.get-sub{margin-bottom:25px}.get-title{font-size:.8rem}.get-desc{font-size:.74rem}.plans{grid-template-columns:1fr;gap:24px}.plan{padding:28px}.plan.featured{order:0}.plan-desc{flex:initial}.plan-name{font-size:1.5rem}.plan-feats li,.plan-desc{font-size:.8rem}.plan-from{font-size:.7rem}.plan-price{margin-top:0}.compare-scroll{padding:0 10px 10px}.compare-table{font-size:.67rem;min-width:480px}.guarantee-inner{flex-direction:row;align-items:flex-start;gap:16px}.guarantee-icon svg{width:28px;height:28px}.guarantee-text p{font-size:.76rem}.transformation-grid{grid-template-columns:1fr}.closing-cta{padding:62px 24px}.closing-cta h2{font-size:2.1rem}footer{padding:26px 24px;gap:20px}.foot-links{gap:10px}.foot-links button{padding:6px}.quiz-page{padding:30px 20px 90px}.opt-grid{gap:10px}.opt-card{min-width:calc(50% - 5px)}.q-title{font-size:1.8rem}body{padding-bottom:70px}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto!important}*,*::before,*::after{animation:none!important;transition:none!important}.reveal{opacity:1!important;transform:none!important}}
 
+/* ── Clean UI layer (design/clean-ui) ──
+   One type scale, 12px minimum text, 44px tap targets, calmer motion.
+   Colors and brand unchanged. Later in the cascade on purpose. */
+:root{--fs-xs:.75rem;--fs-sm:.875rem;--fs-md:1rem;--fs-lg:1.125rem}
+body{font-family:'Inter',system-ui,-apple-system,'Segoe UI',sans-serif;-webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility}
+/* labels / kickers (12px, tracked caps) */
+.eyebrow{font-size:var(--fs-xs)!important;letter-spacing:.14em}
+.hero-tag,.hero-photo-credit,.hero-photo-col::after,.three-num,.about-img-tag,.get-accent,.plan-badge,.plan-label,.transform-label,.sheet-kicker,.sheet-brand,.sheet-footer,.sheet-stats small,.sheet-row>span,.log-field,.compare-price{font-size:var(--fs-xs)!important;letter-spacing:.1em}
+.badge,.hero-note,.plan-from,.foot-copy,.foot-links button,.q-counter,.q-field small,.closing-cta>p:last-child{font-size:var(--fs-xs)!important}
+/* small body (14px) */
+.nav-link,.nav-btn,.preview-link,.three-desc,.program-sheet p:not(.sheet-kicker),.sheet-row strong,.sheet-row small,.sheet-note,.log-row,.cred-item,.get-desc,.plan-desc,.plan-feats li,.plan-btn,.compare-table,.compare-wrap>summary,.guarantee-text p,.transform-detail,.opt-desc,.sheet-stats strong,.preview-tabs button{font-size:var(--fs-sm)!important}
+/* body (16px) */
+.hero-p,.sample-intro>p:not(.eyebrow),.about-text p:not(.eyebrow),.get-sub,.pricing-sub,.transformation-sub,.q-sub,.faq-item p{font-size:var(--fs-md)!important;line-height:1.7}
+.three-label,.get-title,.guarantee-text h3,.faq-item summary,.hero-btn{font-size:var(--fs-md)!important}
+.faq-item summary{font-weight:600}
+.hero-p{max-width:440px}
+/* tap targets */
+.nav-link,.nav-btn,.preview-link,.foot-links button,.compare-wrap>summary,.plan-btn,.hero-btn{min-height:44px}
+.preview-link{display:inline-flex;align-items:center}
+@media(min-width:769px){.nav-link{display:inline-flex;align-items:center}}
+.foot-links{display:flex;flex-wrap:wrap;gap:4px 8px}
+.foot-links button{padding:10px 8px!important}
+.preview-tabs button{min-height:48px}
+/* calmer motion: no lift/scale on static content */
+.three-item:hover,.plan:hover,.sample-card:hover,.transform-card:hover,.faq-item:hover,.badge:hover{transform:none!important;box-shadow:none!important}
+.three-item:hover .three-num{transform:none!important}
+.mt-rv{transform:translateY(14px)!important;transition-duration:.5s!important}.mt-rv.mt-in{transform:none!important}
+/* consistent rhythm */
+.get,.pricing,.transformation,.faq-section{scroll-margin-top:80px}
+.badge{color:var(--mid)}
+.about-text .eyebrow{color:var(--red)}
+/* pricing: align prices across cards */
+.plan-desc{flex:0 0 auto;min-height:5.2em}.plan-feats{flex:1 1 auto}
+@media(max-width:768px){
+  .nav-btn{font-size:var(--fs-sm)!important;padding:10px 16px}
+  .plan-desc{min-height:0}
+  .hero-photo-col::after{display:none}
+  .hero-p,.sample-intro>p:not(.eyebrow),.about-text p:not(.eyebrow){font-size:var(--fs-md)!important}
+  .compare-table{font-size:var(--fs-xs)!important}
+  .get-grid{grid-template-columns:1fr}
+  .trust-badges{flex-wrap:wrap;gap:8px 16px}
+}
+.nav-logo{min-height:44px}
+@media(max-width:360px){.nav-logo{font-size:.8rem}.nav-btn{padding:10px 12px}}
+
 </style>
 
   <!-- JSON-LD -->
@@ -1327,7 +1374,7 @@ footer{border-top:1px solid rgba(255,255,255,.06)}
       <div class="hero-tag"><span></span> Built from a D1 athlete’s experience</div>
       <h1>Your goals.<br>Your training.<br><span>Your next level.</span></h1>
       <p class="hero-p">A training plan that fits your sport, your schedule, and the equipment you actually have. Know what to do every time you show up.</p>
-      <button class="hero-btn" onclick="startQuiz()" aria-label="Start building your program">
+      <button class="hero-btn" onclick="startQuiz()">
         Build my program
         <svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true">
           <path d="M3 8h10M9 4l4 4-4 4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
@@ -1691,7 +1738,7 @@ footer{border-top:1px solid rgba(255,255,255,.06)}
 
   <section class="closing-cta" aria-label="Build your program"><p class="eyebrow">YOUR NEXT SESSION STARTS HERE</p><h2>Bring the ambition.<br>We’ll bring the plan.</h2><button class="hero-btn" onclick="startQuiz()">Build my program <span aria-hidden="true">↗</span></button><p>Preview free. Pay once. Train on your terms.</p></section>
   <!-- FOOTER -->
-  <footer role="contentinfo">
+  <footer>
     <span class="foot-copy">&copy; 2026 Maxwell Training &mdash; Chicago, IL</span>
     <div class="foot-links">
       <button onclick="goTo('pricing')">Pricing</button>
@@ -1710,6 +1757,7 @@ footer{border-top:1px solid rgba(255,255,255,.06)}
 <!-- ── QUIZ PAGE ── -->
 <div id="quiz" hidden>
   <div class="quiz-page">
+    <h1 class="sr-only">Build your training program</h1>
     <button class="quiz-back" id="quiz-back-btn" type="button">← Back</button>
     <div class="quiz-progress" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" aria-label="Quiz progress">
       <div id="quiz-progress-fill" class="quiz-progress-fill"></div>
@@ -1796,7 +1844,7 @@ footer{border-top:1px solid rgba(255,255,255,.06)}
 
       <!-- Show pay CTA -->
       <div style="text-align:center;margin-top:20px">
-        <button class="hero-btn" onclick="showPay()" aria-label="Proceed to payment">
+        <button class="hero-btn" onclick="showPay()">
           Download my program
           <svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true">
             <path d="M3 8h10M9 4l4 4-4 4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
@@ -3474,7 +3522,6 @@ document.addEventListener('DOMContentLoaded', function(){
   '.opt-grid>*{transition:transform .18s ease,box-shadow .18s ease}.opt-grid>*:hover{transform:translateY(-3px)}.opt-grid>*:active{transform:scale(.96)}'+
   '.hero-photo-col img{transition:transform 1.6s cubic-bezier(.2,.7,.2,1)}'+
   '.mt-boot .hero-photo-col img{transform:scale(1.08)}'+
-  '.mt-boot .hero-text-col>*{opacity:0;transform:translateY(22px)}'+
   '.hero-text-col>*{transition:opacity .8s ease,transform .8s cubic-bezier(.2,.7,.2,1)}'+
   '.three-num{display:inline-block;transition:transform .3s ease,color .3s ease}.three-item:hover .three-num{transform:scale(1.15);color:var(--red)}'+
   '.q-step{animation:mtStep .35s ease}@keyframes mtStep{from{opacity:0;transform:translateX(18px)}to{opacity:1;transform:none}}'+
