@@ -5,21 +5,28 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <meta name="description" content="Custom training programs built around your sport, schedule, equipment, and goals. Built by a D1 athlete. Preview free before you pay.">
   <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="/apple-touch-icon.png">
   <meta name="theme-color" content="#F6F5F1">
-  <link rel="canonical" href="https://www.maxwelltraining.org">
+  <link rel="canonical" href="https://www.maxwelltraining.org/">
 
   <!-- Open Graph -->
   <meta property="og:title" content="Maxwell Training — Custom Training Programs for Athletes">
   <meta property="og:description" content="Custom training programs built around your sport, schedule, equipment, and goals. Preview free before you pay.">
-  <meta property="og:image" content="/images/photo-1.webp">
-  <meta property="og:url" content="https://www.maxwelltraining.org">
+  <meta property="og:image" content="https://www.maxwelltraining.org/images/og.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Maxwell Training: Your goals. Your training. Your next level.">
+  <meta property="og:site_name" content="Maxwell Training">
+  <meta property="og:locale" content="en_US">
+  <meta property="og:url" content="https://www.maxwelltraining.org/">
   <meta property="og:type" content="website">
 
   <!-- Twitter -->
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:title" content="Maxwell Training — Custom Programs for Athletes">
   <meta name="twitter:description" content="Custom training programs built around your sport, schedule, equipment, and goals.">
-  <meta name="twitter:image" content="/images/photo-1.webp">
+  <meta name="twitter:image" content="https://www.maxwelltraining.org/images/og.jpg">
+  <meta name="twitter:image:alt" content="Maxwell Training: Your goals. Your training. Your next level.">
 
   <title>Maxwell Training — Custom Training Programs for Athletes</title>
 
@@ -1307,6 +1314,7 @@ body{font-family:'Inter',system-ui,-apple-system,'Segoe UI',sans-serif;-webkit-f
   .trust-badges{flex-wrap:wrap;gap:8px 16px}
 }
 .nav-logo{min-height:44px}
+.hp-field{position:absolute!important;left:-10000px;top:auto;width:1px;height:1px;overflow:hidden}
 @media(max-width:360px){.nav-logo{font-size:.8rem}.nav-btn{padding:10px 12px}}
 
 </style>
@@ -1328,9 +1336,7 @@ body{font-family:'Inter',system-ui,-apple-system,'Segoe UI',sans-serif;-webkit-f
   }
   </script>
 
-  <!-- Favicon placeholders — replace with real files -->
-  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 64 64%27%3E%3Crect width=%2764%27 height=%2764%27 rx=%2714%27 fill=%27%23181d1b%27/%3E%3Cpath d=%27M13 44V20h6l13 15 13-15h6v24h-7V31L32 45 20 31v13z%27 fill=%27%23fff%27/%3E%3C/svg%3E">
-</head>
+  </head>
 <body>
 
 <!-- Skip link -->
@@ -1684,6 +1690,7 @@ body{font-family:'Inter',system-ui,-apple-system,'Segoe UI',sans-serif;-webkit-f
           <label for="rv-t">Your review</label>
           <textarea id="rv-t" name="text" rows="4" maxlength="600" required placeholder="Tell others what you thought of your program..."></textarea>
         </div>
+        <div class="hp-field" aria-hidden="true"><label for="rv-hp">Leave this field empty</label><input type="text" id="rv-hp" name="company" tabindex="-1" autocomplete="off"></div>
         <button type="submit" id="rv-submit" class="submit-btn">Submit review</button>
       </form>
     </div>
@@ -1896,7 +1903,8 @@ body{font-family:'Inter',system-ui,-apple-system,'Segoe UI',sans-serif;-webkit-f
         <label for="ct-m">Message</label>
         <textarea id="ct-m" rows="4" maxlength="1000" required placeholder="What's on your mind?"></textarea>
       </div>
-      <button type="submit" id="ct-send" class="submit-btn">Send message</button>
+      <div class="hp-field" aria-hidden="true"><label for="ct-hp">Leave this field empty</label><input type="text" id="ct-hp" name="company" tabindex="-1" autocomplete="off"></div>
+        <button type="submit" id="ct-send" class="submit-btn">Send message</button>
       <a id="ct-fallback" href="mailto:Maxwell.ionita@gmail.com" hidden>Open your email app to send this message</a>
     </form>
   </div>
@@ -1927,7 +1935,7 @@ function openLegal(type){
   var b=document.getElementById('legal-body');
   if(!m||!t||!b)return;
   var L={
-    privacy:{title:'Privacy Policy',html:'<p>Your quiz answers are sent to our server to generate your training program. Your program and quiz progress are held in this browser session for checkout and download. Closing the tab or clearing browser data can remove them. Your checkout email is passed to Stripe. There is currently no account-based program recovery.</p><p>Services used: Anthropic (program generation), Stripe (payments), EmailJS (contact form). To request deletion of any data, email Maxwell.ionita@gmail.com.</p>'},
+    privacy:{title:'Privacy Policy',html:'<p>Your quiz answers are sent to our server to generate your training program. Your program and quiz progress are held in this browser session for checkout and download. Closing the tab or clearing browser data can remove them. Your checkout email is passed to Stripe. There is currently no account-based program recovery.</p><p>Services used: Anthropic (program generation), Stripe (payments), EmailJS (contact form and reviews), Vercel (website hosting, which keeps standard server logs such as IP address and browser type), Google Fonts, jsDelivr and cdnjs (fonts and scripts loaded from their servers, which receive your IP address).</p><p>This site does not use analytics or advertising cookies. Your first name, email, quiz answers and program may be saved in your own browser storage so the page can finish checkout and your download; you can clear it in your browser settings.</p><p>To request deletion of any data, email Maxwell.ionita@gmail.com.</p><p><small>Last updated December 3, 2026.</small></p>'},
     terms:{title:'Terms of Service',html:'<p>Maxwell Training provides personalised digital training programs as educational fitness guidance. Not a substitute for professional coaching or medical advice. Stop any exercise that causes pain.</p>'},
     refund:{title:'Refund Policy',html:'<p>If your program is not personalised to your answers, or you are not satisfied, contact Maxwell.ionita@gmail.com within 7 days of purchase. Refunds processed within 5-10 business days.</p>'},
     disclaimer:{title:'Training Disclaimer',html:'<p>Programs are educational fitness guidance only — not medical diagnosis, treatment, or physical therapy.</p><ul><li>Stop any exercise that causes pain</li><li>Consult a healthcare professional if you have injuries</li><li>Results vary by individual and are not guaranteed</li></ul>'}
@@ -2071,6 +2079,7 @@ window.submitRv = async function(e) {
   if (!name) { nameEl.focus(); return; }
   if (!text) { textEl.focus(); return; }
   if (!rvRating) { announce('Please select a star rating'); return; }
+  if (looksLikeSpam('rv-hp')) { announce('Please wait a moment and try again.'); return; }
 
   const btn = document.getElementById('rv-submit');
   if (btn) { btn.disabled = true; btn.textContent = 'Submitting...'; }
@@ -2130,12 +2139,17 @@ async function loadReviews() {
   }
 }
 
+// ── Spam guard: hidden honeypot + minimum time on page ──
+window.__mtStart=Date.now();
+function looksLikeSpam(hpId){var h=document.getElementById(hpId);return !!(h&&h.value)||(Date.now()-window.__mtStart)<3000;}
+
 // ── Contact form ──────────────────────────────────────────────────────────
 window.sendMsg = function() {
   var n=(document.getElementById('ct-n')||{}).value||'', e=(document.getElementById('ct-e')||{}).value||'', m=(document.getElementById('ct-m')||{}).value||'';
   n=n.trim(); e=e.trim(); m=m.trim();
   if(!n||!e||!m){ toast('Please fill in all fields', true); return false; }
   if(!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(e)){ toast('Please enter a valid email', true); return false; }
+  if(looksLikeSpam('ct-hp')){ toast('Please wait a moment and try again.', true); return false; }
   var btn=document.getElementById('ct-send'); if(btn){btn.disabled=true;btn.textContent='Sending...';}
   var fallback=function(){
     var href='mailto:Maxwell.ionita@gmail.com?subject='+encodeURIComponent('Maxwell Training — message from '+n)+'&body='+encodeURIComponent(m+'\n\nFrom: '+n+' <'+e+'>');
