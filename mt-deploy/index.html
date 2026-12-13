@@ -1556,7 +1556,7 @@ nav[aria-label="Main navigation"] .nav-btn:hover{background:var(--s-red-d)!impor
         <p class="s-sub">Two athletes with different goals, gear and schedules get completely different programs.</p>
         <ul class="s-checks">
           <li><strong>Your full program.</strong> Exercises, sets, reps and rest for every session.</li>
-          <li><strong>Starting weights.</strong> Calculated from your strength numbers.</li>
+          <li><strong>Starting weights.</strong> From your strength numbers, or safe estimates if you skip them.</li>
           <li><strong>Nutrition targets.</strong> Daily protein, calories, carbs and fat.</li>
           <li><strong>Coaching cues.</strong> One clear tip for every exercise.</li>
           <li><strong>Built for your sport.</strong> Your position and season shape the plan.</li>
@@ -1579,7 +1579,7 @@ nav[aria-label="Main navigation"] .nav-btn:hover{background:var(--s-red-d)!impor
   <section class="s-section" id="results" aria-labelledby="res-h">
     <div class="s-wrap">
       <h2 id="res-h">Real athletes. Real progress.</h2>
-      <p class="s-sub">Shared by clients. Individual results vary.</p>
+      <p class="s-sub">Shared by real clients with permission. Their results aren't typical or guaranteed and depend on effort, nutrition and consistency.</p>
       <div class="s-results">
         <figure class="s-result">
           <div class="s-ba"><figure><img src="/images/photo-3.webp" alt="Nick before" loading="lazy" width="720" height="900"><figcaption>Before</figcaption></figure><figure><img src="/images/photo-4.webp" alt="Nick after" loading="lazy" width="720" height="900"><figcaption>After</figcaption></figure></div>
@@ -1615,28 +1615,29 @@ nav[aria-label="Main navigation"] .nav-btn:hover{background:var(--s-red-d)!impor
   <section class="s-section" id="pricing" aria-labelledby="price-h">
     <div class="s-wrap">
       <h2 id="price-h" class="s-center">Simple pricing. Pay once.</h2>
-      <p class="s-sub s-center">Preview your full program free. No subscription. Yours to keep.</p>
+      <p class="s-sub s-center">Your price is set by the experience level you pick in the quiz. Preview free, pay once, no subscription.</p>
       <div class="s-plans">
         <div class="s-plan">
           <h3>Starter</h3><p class="s-plan-for">New to training</p>
           <p class="s-price">$19</p>
-          <ul><li>Fully personalized program</li><li>Nutrition targets</li><li>Coaching cues</li><li>Instant PDF download</li></ul>
+          <ul><li>Beginner-friendly exercises</li><li>Fully personalized program</li><li>Nutrition targets</li><li>Coaching cues</li><li>Instant PDF download</li></ul>
           <button class="s-btn s-btn-ghost" onclick="startQuiz('beginner')">Choose Starter</button>
         </div>
         <div class="s-plan s-plan-top">
           <p class="s-tag">For consistent training</p>
           <h3>Performance</h3><p class="s-plan-for">Training regularly</p>
           <p class="s-price">$29</p>
-          <ul><li>Everything in Starter</li><li>12-week progression plan</li><li>3 training phases</li><li>Sport-specific programming</li><li>Deload weeks</li></ul>
+          <ul><li>Everything in Starter</li><li>Full barbell compound lifts</li><li>Intermediate set and rep schemes</li><li>Heavier progression by phase</li></ul>
           <button class="s-btn" onclick="startQuiz('intermediate')">Choose Performance</button>
         </div>
         <div class="s-plan">
           <h3>Elite</h3><p class="s-plan-for">Competitive athletes</p>
           <p class="s-price">$39</p>
-          <ul><li>Everything in Performance</li><li>Olympic lift programming</li><li>GOATA movement work</li><li>Competition prep blocks</li><li>Position-specific sessions</li></ul>
+          <ul><li>Everything in Performance</li><li>Olympic lifts where they fit</li><li>Advanced loading schemes</li><li>Heaviest peak phase</li></ul>
           <button class="s-btn s-btn-ghost" onclick="startQuiz('advanced')">Choose Elite</button>
         </div>
       </div>
+      <p class="s-sub s-center" style="margin-top:18px;font-size:.95rem">Every plan is built around your sport, position, season, equipment and training style (including GOATA), with deload weeks on longer programs.</p>
       <div class="s-guarantee">
         <svg viewBox="0 0 24 24" width="32" height="32" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l8 3v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V6z"/><path d="M8.5 12l2.5 2.5 4.5-5"/></svg>
         <p><strong>7-day guarantee.</strong> If your program isn’t built around your answers, or you’re not happy for any reason, message me within 7 days and I’ll make it right.</p>
@@ -1649,6 +1650,7 @@ nav[aria-label="Main navigation"] .nav-btn:hover{background:var(--s-red-d)!impor
     <div class="s-wrap s-narrow">
       <h2 id="faq-h" class="s-center">Questions</h2>
       <div class="s-faq">
+        <details><summary>Who writes my program?</summary><p>Your program is generated by AI (Anthropic's Claude) following training rules written by Maxwell, using your quiz answers. It isn't checked by a person before you get it, so if anything looks off, message me within 7 days and I'll fix it.</p></details>
         <details><summary>How is this different from programs online?</summary><p>Online programs are written for everyone. Yours is written from your answers: your sport, equipment, schedule, experience, injuries and goals.</p></details>
         <details><summary>Do I need a gym?</summary><p>No. Choose no equipment and you get a 100% bodyweight program. Home gym means dumbbells and a pull-up bar. Full gym uses everything.</p></details>
         <details><summary>I’m a complete beginner. Is this for me?</summary><p>Yes. Beginners get simpler exercises, like goblet squats instead of barbell squats, and nothing complex until you’re ready.</p></details>
@@ -1698,6 +1700,7 @@ nav[aria-label="Main navigation"] .nav-btn:hover{background:var(--s-red-d)!impor
           <textarea id="rv-t" name="text" rows="4" maxlength="600" required placeholder="Tell others what you thought of your program..."></textarea>
         </div>
         <div class="hp-field" aria-hidden="true"><label for="rv-hp">Leave this field empty</label><input type="text" id="rv-hp" name="company" tabindex="-1" autocomplete="off"></div>
+        <p class="form-consent" style="font-size:.8rem;color:var(--mid);margin:8px 0 12px">By submitting, you confirm this is your own honest experience and allow us to show your first name, rating and review on this site. <a href="/terms/#conduct" target="_blank" rel="noopener">Review terms</a>.</p>
         <button type="submit" id="rv-submit" class="submit-btn">Submit review</button>
       </form>
     </div>
@@ -1706,11 +1709,14 @@ nav[aria-label="Main navigation"] .nav-btn:hover{background:var(--s-red-d)!impor
   <!-- FOOTER -->
   <footer class="s-foot">
     <div class="s-wrap s-foot-in">
-      <span>&copy; 2026 Maxwell Training &middot; Chicago, IL</span>
+      <span>&copy; 2026 Maxwell Training, operated by Maxwell Ionita &middot; Chicago, Illinois</span>
       <nav aria-label="Footer">
         <a href="/privacy/">Privacy</a>
+        <a href="/privacy/#cookies">Cookies</a>
         <a href="/terms/">Terms</a>
-        <button onclick="openLegal('refund')">Refunds</button>
+        <a href="/terms/#refunds">Refunds</a>
+        <a href="/terms/#training-disclaimer">Disclaimer</a>
+        <a href="/accessibility/">Accessibility</a>
         <button onclick="openModal()">Contact</button>
         <button onclick="(function(){var r=document.getElementById('reviews');if(r){r.hidden=false;r.scrollIntoView({behavior:'smooth'});}})()">Leave a review</button>
       </nav>
@@ -1805,6 +1811,7 @@ nav[aria-label="Main navigation"] .nav-btn:hover{background:var(--s-red-d)!impor
         <button id="dl-btn" class="dl-btn" onclick="doCheckout()">Continue to checkout</button>
         <p style="font-size:.85rem;color:var(--mid)">Return to this browser after checkout and save your PDF. Automatic program delivery by email is not available yet.</p>
         <p class="pay-secure">🔒 Secure checkout via Stripe &bull; 7-day satisfaction guarantee</p>
+        <p class="pay-secure" style="margin-top:6px">By continuing you agree to the <a href="/terms/" target="_blank" rel="noopener">Terms</a>, <a href="/terms/#refunds" target="_blank" rel="noopener">Refund Policy</a> and <a href="/terms/#training-disclaimer" target="_blank" rel="noopener">Training Disclaimer</a>. Under 18? A parent or guardian must make this purchase.</p>
       </div>
 
       <!-- Show pay CTA -->
@@ -1862,6 +1869,7 @@ nav[aria-label="Main navigation"] .nav-btn:hover{background:var(--s-red-d)!impor
         <textarea id="ct-m" rows="4" maxlength="1000" required placeholder="What's on your mind?"></textarea>
       </div>
       <div class="hp-field" aria-hidden="true"><label for="ct-hp">Leave this field empty</label><input type="text" id="ct-hp" name="company" tabindex="-1" autocomplete="off"></div>
+        <p class="form-consent" style="font-size:.8rem;color:var(--mid);margin:8px 0 12px">We use your name and email only to reply. See our <a href="/privacy/" target="_blank" rel="noopener">Privacy Policy</a>.</p>
         <button type="submit" id="ct-send" class="submit-btn">Send message</button>
       <a id="ct-fallback" href="mailto:Maxwell.ionita@gmail.com" hidden>Open your email app to send this message</a>
     </form>
@@ -3307,7 +3315,7 @@ var QUIZ = [
  {title:'Last step.', type:'custom', last:true, render:function(){
    return '<div class="q-field"><label for="q-name">Your first name</label><input id="q-name" maxlength="40" autocomplete="given-name" placeholder="e.g. Marcus"></div>'+
      '<div class="q-field"><label for="q-note">Anything specific you want? <span>(optional)</span></label><textarea id="q-note" rows="3" maxlength="300" placeholder="e.g. improve my vertical, more bag work, Khabib-style conditioning"></textarea></div>'+
-     '<div class="privacy-notice">By continuing you agree to our <button type="button" onclick="openLegal(\'terms\')" style="background:none;border:none;cursor:pointer;text-decoration:underline;padding:0;font-size:inherit;color:var(--ink)">Terms</button> and <button type="button" onclick="openLegal(\'privacy\')" style="background:none;border:none;cursor:pointer;text-decoration:underline;padding:0;font-size:inherit;color:var(--ink)">Privacy Policy</button>. Your info is used only to build your program.</div>';
+     '<div class="privacy-notice">By continuing you agree to our <button type="button" onclick="openLegal(\'terms\')" style="background:none;border:none;cursor:pointer;text-decoration:underline;padding:0;font-size:inherit;color:var(--ink)">Terms</button> and <button type="button" onclick="openLegal(\'privacy\')" style="background:none;border:none;cursor:pointer;text-decoration:underline;padding:0;font-size:inherit;color:var(--ink)">Privacy Policy</button>. Your answers are sent to our AI provider to build your program and are never sold. Under 18? Use this with a parent or guardian&rsquo;s permission.</div>';
  }, mount:function(){ bind('q-name','fname'); bind('q-note','note'); },
    validate:function(){ if(!(A.fname||'').trim()){ err('q-name'); return 'Please enter your name'; } }}
 ];
@@ -3489,5 +3497,34 @@ document.addEventListener('DOMContentLoaded', function(){
 <!-- Vercel Web Analytics: cookieless, no personal data -->
 <script>window.va=window.va||function(){(window.vaq=window.vaq||[]).push(arguments)};</script>
 <script defer src="/_vercel/insights/script.js"></script>
+<script>
+/* ---- Legal pages, honest pricing, cookie notice ---- */
+(function(){
+  var MAP={privacy:'/privacy/',terms:'/terms/',refund:'/terms/#refunds',disclaimer:'/terms/#training-disclaimer',cookies:'/privacy/#cookies'};
+  window.openLegal=function(t){ window.open(MAP[t]||'/privacy/','_blank','noopener'); };
+  var NAMES={beginner:'Starter',intermediate:'Performance',advanced:'Elite'};
+  function lockTier(){
+    var t=(window.A&&A.level)||window.tier||'intermediate'; if(!NAMES[t]) t='intermediate';
+    window.tier=t; try{tier=t;}catch(e){}
+    var btn=document.querySelector('.tier-btn[onclick*="\''+t+'\'"]'); if(btn&&window.selTier) selTier(btn,t);
+    var sw=document.querySelector('.tier-switch'); if(sw) sw.hidden=true;
+    var lab=document.getElementById('pay-tier-name');
+    if(lab&&lab.parentNode&&!lab.parentNode.dataset.locked){ lab.parentNode.dataset.locked='1'; lab.parentNode.firstChild.textContent='Your plan (from your experience level): '; }
+  }
+  window.mtLockTier=lockTier;
+  var oShowPay=window.showPay; window.showPay=function(){ lockTier(); return oShowPay&&oShowPay.apply(this,arguments); };
+  var oCo=window.doCheckout; window.doCheckout=function(){ lockTier(); return oCo&&oCo.apply(this,arguments); };
+  document.addEventListener('DOMContentLoaded',lockTier);
+  function cookieNote(){
+    try{ if(localStorage.getItem('mt_cookie_ok')) return; }catch(e){ return; }
+    var d=document.createElement('div'); d.setAttribute('role','region'); d.setAttribute('aria-label','Cookie notice');
+    d.style.cssText='position:fixed;left:16px;right:16px;bottom:16px;max-width:520px;margin:0 auto;z-index:9998;background:#181d1b;color:#f6f5f1;border-radius:12px;padding:14px 16px;display:flex;gap:12px;align-items:center;font-size:.875rem;line-height:1.45;box-shadow:0 10px 30px rgba(0,0,0,.2)';
+    d.innerHTML='<span style="flex:1">We don’t use tracking or ad cookies. Your quiz and program are saved only in your browser. <a href="/privacy/#cookies" style="color:#f6f5f1;text-decoration:underline">Learn more</a></span><button type="button" style="min-height:44px;padding:0 16px;border-radius:8px;border:0;background:#f6f5f1;color:#181d1b;font-weight:700;cursor:pointer">OK</button>';
+    d.querySelector('button').onclick=function(){ try{localStorage.setItem('mt_cookie_ok','1');}catch(e){} d.remove(); };
+    document.body.appendChild(d);
+  }
+  if(document.readyState==='loading') document.addEventListener('DOMContentLoaded',cookieNote); else cookieNote();
+})();
+</script>
 </body>
 </html>

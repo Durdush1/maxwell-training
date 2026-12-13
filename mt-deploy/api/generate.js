@@ -119,6 +119,10 @@ RPE: Phase 1=RPE7, Phase 2=RPE8-9, Phase 3=RPE9-10
 
 GOALS — NO SPORT + NO ATHLETIC GOAL = NO running day, NO conditioning day, NO combat conditioning block. EXCEPTION: if the training style includes "Running / Conditioning", always include running/conditioning work; if it includes "Plyometrics", always include the plyometric block.
 
+SEASON: If the athlete is IN-SEASON, cut lifting volume by about 30-40% versus offseason, keep intensity moderate, use 2-3 lifting days max, and never schedule heavy lower-body or plyometric work within 48 hours of a game. Preseason = moderate volume, more speed and conditioning. Offseason = full volume.
+
+AGE: If the athlete is under 18, keep loads conservative (no 1RM testing, no max-effort singles), prioritise technique, and add a coaching note to train with adult supervision.
+
 INJURIES: Remove listed exercises. Replace with safe alternatives. For significant injuries add note to get medical clearance. Never diagnose. Never include neck bridges or high-impact combat conditioning if athlete reports neck, spine, or head injuries — substitute with safer stability work instead.
 
 OUTPUT FORMAT — follow exactly:
@@ -131,6 +135,7 @@ OUTPUT FORMAT — follow exactly:
 - Calories: X/day
 - Carbs: Xg/day
 - Fats: Xg/day
+- Meal timing: [one short line, e.g. protein at each meal, carbs before and after training]
 
 ## Your Weekly Schedule
 | Day | Session |
