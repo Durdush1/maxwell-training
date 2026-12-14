@@ -1516,9 +1516,9 @@ nav[aria-label="Main navigation"] .nav-btn:hover{background:var(--s-red-d)!impor
   <section class="s-hero" aria-labelledby="hero-h">
     <div class="s-wrap s-hero-grid">
       <div class="s-hero-copy">
-        <p class="s-kicker">Personalized training programs</p>
-        <h1 id="hero-h">A training plan built around <span>you.</span></h1>
-        <p class="s-lead">Answer a few questions about your sport, schedule and equipment. Get a complete program with every workout, starting weight and nutrition target, written for you.</p>
+        <p class="s-kicker">Built by a Division I goalkeeper</p>
+        <h1 id="hero-h">Train like a <span>D1 athlete.</span></h1>
+        <p class="s-lead">Answer a few questions about your sport, position, season and equipment. Get a complete program built from the system I train with, with every workout, starting weight and nutrition target.</p>
         <div class="s-cta-row">
           <button class="s-btn" onclick="startQuiz()">Build my program free</button>
           <span class="s-cta-note">Preview it before you pay</span>
@@ -1809,7 +1809,7 @@ nav[aria-label="Main navigation"] .nav-btn:hover{background:var(--s-red-d)!impor
         </div>
 
         <button id="dl-btn" class="dl-btn" onclick="doCheckout()">Continue to checkout</button>
-        <p style="font-size:.85rem;color:var(--mid)">Return to this browser after checkout and save your PDF. Automatic program delivery by email is not available yet.</p>
+        <p style="font-size:.85rem;color:var(--mid)">After checkout you&rsquo;ll download your PDF right here, and we&rsquo;ll email you a link so you can get it again anytime.</p>
         <p class="pay-secure">🔒 Secure checkout via Stripe &bull; 7-day satisfaction guarantee</p>
         <p class="pay-secure" style="margin-top:6px">By continuing you agree to the <a href="/terms/" target="_blank" rel="noopener">Terms</a>, <a href="/terms/#refunds" target="_blank" rel="noopener">Refund Policy</a> and <a href="/terms/#training-disclaimer" target="_blank" rel="noopener">Training Disclaimer</a>. Under 18? A parent or guardian must make this purchase.</p>
       </div>
@@ -1823,6 +1823,18 @@ nav[aria-label="Main navigation"] .nav-btn:hover{background:var(--s-red-d)!impor
           </svg>
         </button>
       </div>
+
+      <!-- Save preview by email -->
+      <form class="save-box" id="save-box" onsubmit="emailPreview(event)" style="max-width:520px;margin:28px auto 0;padding:20px;border:1px solid var(--line);border-radius:8px;text-align:center">
+        <p style="margin:0 0 12px"><strong>Not ready yet?</strong> Email yourself a link to this program and come back anytime.</p>
+        <div style="display:flex;gap:8px;flex-wrap:wrap;justify-content:center">
+          <label for="sv-em" class="sr-only">Your email</label>
+          <input type="email" id="sv-em" class="pay-input" placeholder="Your email" maxlength="120" autocomplete="email" required style="flex:1 1 220px;margin:0">
+          <button type="submit" id="sv-btn" class="dl-btn" style="flex:0 0 auto;width:auto;margin:0;padding:0 20px;min-height:48px">Email me my program</button>
+        </div>
+        <p style="font-size:.8rem;color:var(--mid);margin:10px 0 0">We only use your email to send this link. <a href="/privacy/" target="_blank" rel="noopener">Privacy</a></p>
+        <p id="sv-msg" role="status" aria-live="polite" style="font-size:.85rem;margin:8px 0 0"></p>
+      </form>
     </div>
   </div>
 </div><!-- /plan -->
@@ -1842,6 +1854,11 @@ nav[aria-label="Main navigation"] .nav-btn:hover{background:var(--s-red-d)!impor
     <p style="font-size:0.78rem;color:var(--lite);margin-top:16px">
       Save the PDF to your Notes or Files app after downloading.
     </p>
+    <p id="conf-mail" style="font-size:0.85rem;color:var(--mid);margin-top:8px" aria-live="polite"></p>
+    <div id="conf-review" hidden style="max-width:460px;margin:28px auto 0;padding:20px;border:1px solid var(--line);border-radius:8px">
+      <p style="margin:0 0 12px"><strong>How does your program look?</strong> A quick review helps other athletes and means a lot to me.</p>
+      <button type="button" class="dl-btn" style="width:auto;padding:0 22px;min-height:48px;margin:0" onclick="openReviewForm()">Leave a review</button>
+    </div>
     <p style="font-size:0.78rem;color:var(--lite);margin-top:8px">
       Questions? Maxwell.ionita@gmail.com
     </p>
@@ -2207,6 +2224,8 @@ document.addEventListener('DOMContentLoaded', () => {
   // Check for return from Stripe checkout
   if (window.location.search.includes('planId=') || window.location.search.includes('success')) {
     checkReturn();
+  } else if (/[?&]p=[pv]_/.test(window.location.search) && window.mtOpenSaved) {
+    window.mtOpenSaved();
   }
 
   // Trap focus in modal
@@ -2395,6 +2414,7 @@ window.genPlan = async function() {
       const err = await res.json().catch(() => ({}));
       if (err.code === 'SALES_PAUSED') {
         window._salesPaused = true;
+        if (window.mtCreditsAlert) window.mtCreditsAlert();
         try { sessionStorage.setItem('mt_sales_paused', '1'); } catch(e) {}
       }
       throw new Error(err.error || 'Generation failed');
@@ -2576,7 +2596,13 @@ window.doCheckout = async function() {
   if(btn){btn.disabled=true;btn.textContent='Redirecting to checkout...';}
   window._coInProgress = true;
   if(!links[t]) { window._coInProgress=false; if(btn){btn.disabled=false;btn.textContent='Continue to checkout';} announce('Please select a plan'); return; }
-  window.location.href = links[t] + '?prefilled_email=' + encodeURIComponent(em);
+  let extra = '';
+  try {
+    const ref = localStorage.getItem('mt_ref'); const code = localStorage.getItem('mt_code');
+    if (ref) extra += '&client_reference_id=' + encodeURIComponent(ref);
+    if (code) extra += '&prefilled_promo_code=' + encodeURIComponent(code);
+  } catch(e) {}
+  window.location.href = links[t] + '?prefilled_email=' + encodeURIComponent(em) + extra;
 };
 
 
@@ -2605,6 +2631,7 @@ window.dlPDF = async function() {
       announce('PDF download started');
     }
     if(btn){btn.disabled=false;btn.textContent='Download PDF again';}
+    { const cr=document.getElementById('conf-review'); if(cr) cr.hidden=false; }
   } catch(err) {
     announce('Could not generate PDF. Please try again.');
     if(btn){btn.disabled=false;btn.textContent='Download PDF';}
@@ -2638,6 +2665,7 @@ async function checkReturn() {
       const hasPlan = !!(window.genPlanText && window.genPlanText.length > 100);
       if(statusEl) statusEl.textContent = hasPlan ? 'Payment confirmed. Your program is ready to download.' : 'Payment confirmed, but this browser no longer has your program. Contact Maxwell with your Stripe receipt for help. Do not pay again.';
       if(dlBtn) dlBtn.hidden = !hasPlan;
+      if(hasPlan && window.mtDeliverPaid) window.mtDeliverPaid(sid);
       announce('Payment confirmed — your program is ready');
       return;
     }
@@ -3519,11 +3547,123 @@ document.addEventListener('DOMContentLoaded', function(){
     try{ if(localStorage.getItem('mt_cookie_ok')) return; }catch(e){ return; }
     var d=document.createElement('div'); d.setAttribute('role','region'); d.setAttribute('aria-label','Cookie notice');
     d.style.cssText='position:fixed;left:16px;right:16px;bottom:16px;max-width:520px;margin:0 auto;z-index:9998;background:#181d1b;color:#f6f5f1;border-radius:12px;padding:14px 16px;display:flex;gap:12px;align-items:center;font-size:.875rem;line-height:1.45;box-shadow:0 10px 30px rgba(0,0,0,.2)';
-    d.innerHTML='<span style="flex:1">We don’t use tracking or ad cookies. Your quiz and program are saved only in your browser. <a href="/privacy/#cookies" style="color:#f6f5f1;text-decoration:underline">Learn more</a></span><button type="button" style="min-height:44px;padding:0 16px;border-radius:8px;border:0;background:#f6f5f1;color:#181d1b;font-weight:700;cursor:pointer">OK</button>';
+    d.innerHTML='<span style="flex:1">We don’t use tracking or ad cookies. Your quiz and program stay in your browser unless you buy or ask us to email them. <a href="/privacy/#cookies" style="color:#f6f5f1;text-decoration:underline">Learn more</a></span><button type="button" style="min-height:44px;padding:0 16px;border-radius:8px;border:0;background:#f6f5f1;color:#181d1b;font-weight:700;cursor:pointer">OK</button>';
     d.querySelector('button').onclick=function(){ try{localStorage.setItem('mt_cookie_ok','1');}catch(e){} d.remove(); };
     document.body.appendChild(d);
   }
   if(document.readyState==='loading') document.addEventListener('DOMContentLoaded',cookieNote); else cookieNote();
+})();
+</script>
+<script>
+/* ---- Program links by email, referral codes, review ask, credits alert ---- */
+(function(){
+  var SVC='service_n5840dn', TPL_PROGRAM='template_qp1lxh9', TPL_OWNER='template_dekvpo2';
+  // Referral / creator codes: ?ref=nick  ?code=NICK20
+  try {
+    var q=new URLSearchParams(location.search), clean=function(v){return String(v||'').replace(/[^A-Za-z0-9_-]/g,'').slice(0,40);};
+    var r=clean(q.get('ref')||q.get('utm_source')), c=clean(q.get('code'));
+    if(r) localStorage.setItem('mt_ref',r);
+    if(c) localStorage.setItem('mt_code',c.toUpperCase());
+  } catch(e){}
+
+  function sendLink(to,name,id,paid){
+    if(!window.emailjs) return Promise.reject(new Error('email unavailable'));
+    var url='https://www.maxwelltraining.org/?p='+id;
+    var msg=paid
+      ? 'Thanks for your purchase! Here is your link to open and re-download your full program anytime for the next year:\n\n'+url+'\n\nSave this email so you always have it.'
+      : 'Here is the link to your program:\n\n'+url+'\n\nOpen it anytime in the next 60 days to see your preview and unlock the full PDF when you are ready.';
+    var nm=(name||'Athlete').slice(0,40);
+    return emailjs.send(SVC,TPL_PROGRAM,{email:to,to_email:to,name:nm,to_name:nm,program_id:id,message:msg});
+  }
+  function notifyLead(to,name){
+    if(!window.emailjs) return;
+    var A0=window.A||{};
+    emailjs.send(SVC,TPL_OWNER,{name:'New lead: '+(name||'Athlete'),from_name:'maxwelltraining.org',email:to,reply_to:to,
+      message:'Someone emailed themselves their program preview but has not bought yet.\n\nName: '+(name||'')+'\nEmail: '+to+'\nLevel: '+(A0.level||'')+'\nSport: '+(A0.sport||'')+'\nGoals: '+((A0.goals||[]).join(', '))}).catch(function(){});
+  }
+  async function save(body){
+    var r=await fetch('/api/program',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(body)});
+    var d=await r.json().catch(function(){return {};});
+    if(!r.ok) throw new Error(d.error||'Could not save your program.');
+    return d;
+  }
+  function plan(){ var t=window.genPlanText; try{ if(!t||t.length<100) t=sessionStorage.getItem('mt_plan')||''; }catch(e){} return t; }
+
+  window.emailPreview=async function(e){
+    if(e) e.preventDefault();
+    var em=(document.getElementById('sv-em')||{}).value||'', msg=document.getElementById('sv-msg'), btn=document.getElementById('sv-btn');
+    em=em.trim();
+    if(!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(em)){ if(msg) msg.textContent='Please enter a valid email.'; return; }
+    if(!plan()||plan().length<100){ if(msg) msg.textContent='Your program is not ready yet.'; return; }
+    if(btn){btn.disabled=true;btn.textContent='Sending...';}
+    try{
+      var d=await save({plan:plan(),A:window.A||{},name:(window.A&&A.fname)||'',email:em});
+      await sendLink(em,(window.A&&A.fname)||'',d.id,false);
+      notifyLead(em,(window.A&&A.fname)||'');
+      if(msg) msg.textContent='Sent. Check your inbox (and spam) for the link.';
+      if(btn) btn.textContent='Sent';
+    }catch(err){
+      if(msg) msg.textContent=(err&&err.message)||'Could not send right now. Please try again.';
+      if(btn){btn.disabled=false;btn.textContent='Email me my program';}
+    }
+  };
+
+  window.mtDeliverPaid=async function(sid){
+    var mail=document.getElementById('conf-mail');
+    try{ if(sessionStorage.getItem('mt_delivered')===sid){ if(mail) mail.textContent='We emailed you a link to re-download your program anytime.'; return; } }catch(e){}
+    var em='', nm='';
+    try{ em=sessionStorage.getItem('mt_em')||''; nm=sessionStorage.getItem('mt_nm')||''; }catch(e){}
+    try{
+      var d=await save({session_id:sid,plan:plan(),A:window.A||{},name:nm,email:em});
+      var to=em||d.email;
+      if(to){ await sendLink(to,nm,d.id,true); if(mail) mail.textContent='We also emailed a link to '+to+' so you can re-download it anytime.'; }
+      try{ sessionStorage.setItem('mt_delivered',sid); sessionStorage.setItem('mt_saved_id',d.id); }catch(e){}
+    }catch(err){ if(mail) mail.textContent='Download your PDF now and save it. (We could not email you a copy.)'; }
+  };
+
+  window.mtOpenSaved=async function(){
+    var id=new URLSearchParams(location.search).get('p')||'';
+    showPg('confirm');
+    var h=document.getElementById('conf-h'), st=document.getElementById('conf-status'), dl=document.getElementById('conf-dl-btn');
+    if(dl) dl.hidden=true;
+    if(h) h.textContent='Opening your program…'; if(st) st.textContent='Loading...';
+    try{
+      var r=await fetch('/api/program?id='+encodeURIComponent(id)); var d=await r.json();
+      if(!r.ok) throw new Error(d.error||'Not found');
+      if(window.A && d.A) Object.assign(window.A,d.A);
+      window.genPlanText=d.plan; try{ genPlanText=d.plan; }catch(e){}
+      try{ sessionStorage.setItem('mt_plan',d.plan); sessionStorage.setItem('mt_nm',d.name||''); sessionStorage.setItem('mt_A',JSON.stringify(window.A||{})); }catch(e){}
+      if(d.A && d.A.level) window.tier=d.A.level;
+      if(d.paid){
+        window._paid=true;
+        if(h) h.textContent='Your program'+(d.name?', '+d.name:'');
+        if(st) st.textContent='Your program is ready to download.';
+        if(dl) dl.hidden=false;
+      } else {
+        showPg('plan'); showPlanContent(d.plan,false);
+        var t=document.querySelector('.plan-page h2'); if(t) t.textContent='Your program, '+(d.name||'Athlete');
+      }
+    }catch(err){
+      if(h) h.textContent='We could not open that link';
+      if(st) st.textContent=(err&&err.message)||'Please take the quiz again or contact us.';
+    }
+  };
+
+  window.openReviewForm=function(){
+    showPg('home');
+    var r=document.getElementById('reviews');
+    if(r){ r.hidden=false; setTimeout(function(){ r.scrollIntoView({behavior:'smooth'}); var n=document.getElementById('rv-n'); if(n) n.focus({preventScroll:true}); },60); }
+  };
+
+  window.mtCreditsAlert=function(){
+    try{
+      var k='mt_credit_alert', today=new Date().toISOString().slice(0,10);
+      if(localStorage.getItem(k)===today) return; localStorage.setItem(k,today);
+    }catch(e){ return; }
+    if(!window.emailjs) return;
+    emailjs.send(SVC,TPL_OWNER,{name:'Website alert',from_name:'maxwelltraining.org',email:'',
+      message:'Your Anthropic credits ran out, so the site has paused new programs and sales.\n\nTop up at https://console.anthropic.com/settings/billing and the site starts selling again on its own.'}).catch(function(){});
+  };
 })();
 </script>
 </body>

@@ -44,6 +44,8 @@ h3{font-size:1rem;margin:28px 0 6px;color:var(--ink)}.toc{border:1px solid var(-
 <tr><th>Where</th><th>Information</th><th>Why</th></tr>
 <tr><td>Program quiz</td><td>First name, age, bodyweight, training goals, experience, schedule, equipment, training style, sport, position and season. Optional: height, sex, strength numbers, muscles to prioritize, exercises to avoid, injuries or limitations, and any notes or change requests you type.</td><td>To build your program, starting weights and nutrition targets. Optional fields are only used if you fill them in.</td></tr>
 <tr><td>Checkout</td><td>Name and email you enter, and your selected plan. Card details are entered on Stripe's checkout page, never on this site.</td><td>To take payment and let you download your program.</td></tr>
+<tr><td>Emailed program links</td><td>Your email address, plus a saved copy of your program and quiz answers.</td><td>When you buy, or ask us to email you your program, we save a copy so the link in your email works and you can re-download it.</td></tr>
+<tr><td>Creator codes</td><td>The creator or referral code in the link you arrived from, if any.</td><td>Passed to Stripe with your purchase so we can credit the creator who sent you.</td></tr>
 <tr><td>Contact form</td><td>Name, email and your message.</td><td>To reply to you.</td></tr>
 <tr><td>Review form</td><td>First name, star rating and review text.</td><td>To read your feedback and, only with approval, show it on this site.</td></tr>
 <tr><td>Automatically</td><td>Standard server logs (such as IP address, browser type and pages requested) kept by our host, and anonymous page-visit counts.</td><td>To run, secure and improve the site.</td></tr>
@@ -56,15 +58,16 @@ h3{font-size:1rem;margin:28px 0 6px;color:var(--ink)}.toc{border:1px solid var(-
 <ul>
 <li><strong>Anthropic</strong> (AI program generation) receives your quiz answers to write your program. Handled under Anthropic's commercial terms and privacy policy.</li>
 <li><strong>Stripe</strong> (payments) receives your payment details and email on its own checkout page, and sends your receipt.</li>
-<li><strong>Vercel</strong> (website hosting and anonymous visit counts) processes requests to the site and keeps standard server logs.</li>
-<li><strong>EmailJS</strong> delivers contact-form messages and reviews to our email inbox (Google Gmail).</li>
+<li><strong>Vercel</strong> (website hosting, anonymous visit counts and private file storage) processes requests to the site, keeps standard server logs, and stores saved copies of programs in private storage.</li>
+<li><strong>EmailJS and Google Gmail</strong> send your program link to your email, and deliver contact-form messages and reviews to our inbox. We receive a copy of program-link emails.</li>
 <li><strong>Google Fonts, jsDelivr and cdnjs</strong> serve the fonts and code libraries the site uses. Your browser connects to them directly, so they receive your IP address and browser details.</li>
 </ul>
 <p>We may also disclose information if required by law or to protect the rights and safety of users or the site.</p>
 
 <h2>How long we keep it</h2>
 <ul>
-<li>We do not keep a database of quiz answers or programs on our servers. Your program is sent back to your browser and kept there (see Cookies below).</li>
+<li>If you only preview a program in your browser, we do not keep it on our servers.</li>
+<li>If you ask us to email you a free preview, we keep that saved copy for 60 days. If you buy, we keep your program for 1 year so you can re-download it. Then it is deleted automatically.</li>
 <li>Contact messages and reviews stay in our email inbox until deleted. Stripe keeps payment records as required for tax and accounting.</li>
 <li>Server logs are kept by Vercel for a limited period under its own retention settings.</li>
 </ul>
@@ -72,7 +75,7 @@ h3{font-size:1rem;margin:28px 0 6px;color:var(--ink)}.toc{border:1px solid var(-
 <h2 id="cookies">Cookies and browser storage</h2>
 <p><strong>This site does not use advertising or tracking cookies, and does not set its own cookies.</strong></p>
 <ul>
-<li><strong>Browser storage (strictly necessary):</strong> your quiz answers, first name, email and program are saved in your browser's session and local storage so you can refresh the page, check out and download your PDF. It stays on your device. Clear it at any time in your browser settings.</li>
+<li><strong>Browser storage (strictly necessary):</strong> your quiz answers, first name, email, program and any creator code are saved in your browser's session and local storage so you can refresh the page, check out and download your PDF. It stays on your device. Clear it at any time in your browser settings.</li>
 <li><strong>Analytics:</strong> Vercel Web Analytics counts page visits without cookies and without collecting your name, email or quiz answers.</li>
 <li><strong>Stripe:</strong> Stripe's checkout page is on Stripe's own website and may set cookies there for payments and fraud prevention, under Stripe's cookie policy.</li>
 </ul>
